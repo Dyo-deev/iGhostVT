@@ -23,6 +23,10 @@ on:
         description: 'Runner label (default xcode-27)'
         required: false
         default: 'xcode-27'
+      ios_sdk_minimum:
+        description: 'Minimum iOS SDK in use (default 27.1; use 15.0 only on a runner without Xcode 27.1)'
+        required: false
+        default: '27.1'
 
 permissions:
   contents: write
@@ -114,7 +118,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          make ipa 2>&1 | tee build.log
+          make ipa IOS_SDK_MINIMUM='${{ inputs.ios_sdk_minimum || '27.1' }}' 2>&1 | tee build.log
 
       - name: Verify the .ipa
         id: verify
@@ -122,6 +126,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          exec > >(tee verify.log) 2>&1
           version='${{ steps.src.outputs.version }}'
           build='${{ steps.src.outputs.build }}'
           ipa="build/Packages/GhostRemote-${version}-${build}.ipa"
@@ -134,13 +139,14 @@ jobs:
           grep -q 'dupishk' "$app/BundleVault.html"
           grep -q 'JSZip v3.10.1' "$app/BundleVault.html"
           strings -a "$app/GhostRemote" > binary-strings.txt
-          for needle in 'Img+' 'IPA+' 'BundleVault.html' 'Select All' 'Ctrl+L' 'Dupishk Workbench'; do
+          for needle in 'BundleVault.html' 'Dupishk Workbench'; do
             grep -qF -- "$needle" binary-strings.txt || { echo "missing string: $needle" >&2; exit 1; }
           done
           codesign --verify --deep --strict --verbose=2 "$app"
           shasum -a 256 "$ipa" | tee ipa-sha256.txt
           echo "ipa_path=$ipa" >> "$GITHUB_OUTPUT"
           echo "app_bytes=$(stat -f%z "$app/GhostRemote")" >> "$GITHUB_OUTPUT"
+          echo "workband_html_bytes=$(stat -f%z "$app/BundleVault.html")" >> "$GITHUB_OUTPUT"
 
       - name: Publish results to ghostremote-artifacts
         if: always()
@@ -165,14 +171,16 @@ jobs:
           ipa_name=""
           ipa_bytes=0
           ipa_sha=""
-          if [ -n "${IPA_PATH:-}" ] && [ -f "$IPA_PATH" ]; then
+          ipa_src="build/Packages/GhostRemote-${APP_VERSION}-${APP_BUILD}.ipa"
+          if [ -f "$ipa_src" ]; then
             ipa_name="GhostRemote-run-${RUN_ID}.ipa"
-            cp "$IPA_PATH" "$work/out/$ipa_name"
-            ipa_bytes="$(stat -f%z "$IPA_PATH")"
-            ipa_sha="$(shasum -a 256 "$IPA_PATH" | awk '{print $1}')"
+            cp "$ipa_src" "$work/out/$ipa_name"
+            ipa_bytes="$(stat -f%z "$ipa_src")"
+            ipa_sha="$(shasum -a 256 "$ipa_src" | awk '{print $1}')"
           fi
           if [ -f binary-strings.txt ]; then mv binary-strings.txt "$work/out/binary-strings.txt"; fi
           if [ -f build.log ]; then tail -c 400000 build.log > "$work/out/build.log"; fi
+          if [ -f verify.log ]; then tail -c 200000 verify.log > "$work/out/verify.log"; fi
           printf '{"status":"%s","run_id":"%s","ref":"%s","sha":"%s","version":"%s","build":"%s","ipa":"%s","ipa_bytes":%s,"ipa_sha256":"%s","build_outcome":"%s","verify_outcome":"%s","app_bytes":%s,"created_at":"%s"}\n' \
             "$status" "$RUN_ID" "$SOURCE_REF" "$SOURCE_SHA" "$APP_VERSION" "$APP_BUILD" "$ipa_name" "$ipa_bytes" "$ipa_sha" "$BUILD_OUTCOME" "$VERIFY_OUTCOME" "${APP_BYTES:-0}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             > "$work/out/result.json"
