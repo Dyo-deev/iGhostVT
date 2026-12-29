@@ -11,17 +11,29 @@ on:
         description: 'Short label for the build result'
         required: false
         default: ''
+      overlay_url:
+        description: 'Optional page or tar.gz URL with files to apply over the checkout before the build'
+        required: false
+        default: ''
+      save_ref:
+        description: 'Optional branch that receives the overlaid source before the build'
+        required: false
+        default: ''
+      runner:
+        description: 'Runner label (default xcode-27)'
+        required: false
+        default: 'xcode-27'
 
 permissions:
   contents: write
 
 concurrency:
-  group: ghostremote-ipa-${{ github.ref }}
+  group: ghostremote-ipa-${{ inputs.runner || 'xcode-27' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 75
     steps:
       - name: Check out source
@@ -30,9 +42,57 @@ jobs:
           ref: ${{ inputs.ref || 'main' }}
           fetch-depth: 1
 
+      - name: Apply change overlay
+        if: ${{ inputs.overlay_url != '' }}
+        shell: bash
+        env:
+          OVERLAY_URL: ${{ inputs.overlay_url }}
+          SAVE_REF: ${{ inputs.save_ref }}
+        run: |
+          set -euo pipefail
+          page="$(curl -fsSL "$OVERLAY_URL")"
+          url="$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -n1 || true)"
+          if [ -n "$url" ]; then
+            curl -fsSL "$url" -o /tmp/overlay.tar.gz
+          else
+            curl -fsSL "$OVERLAY_URL" -o /tmp/overlay.tar.gz
+          fi
+          tar tzf /tmp/overlay.tar.gz
+          tar xzf /tmp/overlay.tar.gz -C .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Overlay adds no changes"
+          else
+            git -c user.name='nova' -c user.email='nova@users.noreply.github.com' commit -q -m "Apply Ghost Remote overlay: Dupishk workbench, keyboard bar, uploads"
+          fi
+          if [ -n "$SAVE_REF" ]; then
+            git push -f origin "HEAD:refs/heads/$SAVE_REF"
+            echo "Saved source to $SAVE_REF at $(git rev-parse --short HEAD)"
+          fi
+
+      - name: Inline JSZip into the workbench page
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js -o /tmp/jszip.min.js
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("GhostRemote/BundleVault.html")
+          text = page.read_text(encoding="utf-8")
+          tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'
+          assert tag in text, "JSZip tag missing"
+          page.write_text(text.replace(tag, "<script>\n" + Path("/tmp/jszip.min.js").read_text(encoding="utf-8") + "\n</script>"), encoding="utf-8")
+          print("inlined JSZip:", page.stat().st_size, "bytes")
+          PY
+
       - name: Select Xcode 27.1
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
+          if [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
+          else
+            latest="$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)"
+            sudo xcode-select -s "$latest/Contents/Developer"
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
@@ -72,13 +132,13 @@ jobs:
           test -f "$app/Licenses.json"
           test -f "$app/BundleVault.html"
           grep -q 'dupishk' "$app/BundleVault.html"
+          grep -q 'JSZip v3.10.1' "$app/BundleVault.html"
           strings -a "$app/GhostRemote" > binary-strings.txt
-          for needle in 'Img+' 'IPA+' 'BundleVault.html' 'Select All'; do
+          for needle in 'Img+' 'IPA+' 'BundleVault.html' 'Select All' 'Ctrl+L' 'Dupishk Workbench'; do
             grep -qF -- "$needle" binary-strings.txt || { echo "missing string: $needle" >&2; exit 1; }
           done
           codesign --verify --deep --strict --verbose=2 "$app"
           shasum -a 256 "$ipa" | tee ipa-sha256.txt
-          echo "app_ok=true" >> "$GITHUB_OUTPUT"
           echo "ipa_path=$ipa" >> "$GITHUB_OUTPUT"
           echo "app_bytes=$(stat -f%z "$app/GhostRemote")" >> "$GITHUB_OUTPUT"
 

@@ -1,0 +1,97 @@
+name: GhostRemote Compile Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag, or commit of this repository to check'
+        required: false
+        default: 'main'
+      overlay_url:
+        description: 'Optional page or tar.gz URL with files to apply over the checkout before the check'
+        required: false
+        default: ''
+      save_ref:
+        description: 'Optional branch that receives the overlaid source before the check'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghostremote-compile-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+          fetch-depth: 1
+
+      - name: Apply change overlay
+        if: ${{ inputs.overlay_url != '' }}
+        shell: bash
+        env:
+          OVERLAY_URL: ${{ inputs.overlay_url }}
+          SAVE_REF: ${{ inputs.save_ref }}
+        run: |
+          set -euo pipefail
+          page="$(curl -fsSL "$OVERLAY_URL")"
+          url="$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -n1 || true)"
+          if [ -n "$url" ]; then
+            curl -fsSL "$url" -o /tmp/overlay.tar.gz
+          else
+            curl -fsSL "$OVERLAY_URL" -o /tmp/overlay.tar.gz
+          fi
+          tar tzf /tmp/overlay.tar.gz
+          tar xzf /tmp/overlay.tar.gz -C .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Overlay adds no changes"
+          else
+            git -c user.name='nova' -c user.email='nova@users.noreply.github.com' commit -q -m "Apply Ghost Remote overlay: Dupishk workbench, keyboard bar, uploads"
+          fi
+          if [ -n "$SAVE_REF" ]; then
+            git push -f origin "HEAD:refs/heads/$SAVE_REF"
+            echo "Saved source to $SAVE_REF at $(git rev-parse --short HEAD)"
+          fi
+
+      - name: Inline JSZip into the workbench page
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js -o /tmp/jszip.min.js
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("GhostRemote/BundleVault.html")
+          text = page.read_text(encoding="utf-8")
+          tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'
+          assert tag in text, "JSZip tag missing"
+          page.write_text(text.replace(tag, "<script>\n" + Path("/tmp/jszip.min.js").read_text(encoding="utf-8") + "\n</script>"), encoding="utf-8")
+          print("inlined JSZip:", page.stat().st_size, "bytes")
+          PY
+
+      - name: Select Xcode
+        run: |
+          latest="$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)"
+          sudo xcode-select -s "$latest/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install build tools
+        run: |
+          brew untap aws/tap 2>/dev/null || true
+          brew install xcbeautify
+
+      - name: Compile Ghost Remote with the installed SDK
+        shell: bash
+        run: |
+          set -o pipefail
+          make ipa IOS_SDK_MINIMUM=15.0 2>&1 | tee build.log
+          ls -l build/Packages/
