@@ -1,0 +1,505 @@
+==> iphoneos SDK 26.5
+XCBUILD_LABEL=build-ghost-remote /Users/runner/work/iGhostVT/iGhostVT/Scripts/run-xcodebuild.sh -project "/Users/runner/work/iGhostVT/iGhostVT/iGhostVT.xcodeproj" -derivedDataPath "/private/tmp/ighostvt-deriveddata" -skipMacroValidation -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES ENABLE_DEBUG_DYLIB=NO \
+		-configuration "Release" \
+		-scheme "GhostRemote" \
+		-destination "generic/platform=iOS" \
+		build
+Resolving Package Graph
+Fetching https://github.com/ivanvorobei/SPIndicator
+Fetching https://github.com/Lakr233/libghostty-spm
+Fetching https://github.com/Lakr233/DisplayLink.git
+Fetching https://github.com/Lakr233/Dog
+Checking out ‘DisplayLink’ @ 3.0.1
+Checking out ‘Dog’ @ 0.1.2
+Checking out ‘SPIndicator’ @ 1.6.5
+Checking out ‘libghostty-spm’ @ 2.2.2026122402
+Resolved source packages
+GhosttyKit - https://github.com/Lakr233/libghostty-spm @ 2.2.2026122402
+Dog - https://github.com/Lakr233/Dog @ 0.1.2
+SPIndicator - https://github.com/ivanvorobei/SPIndicator @ 1.6.5
+DisplayLink - https://github.com/Lakr233/DisplayLink.git @ 3.0.1
+note: Using codesigning identity override: 
+note: Building targets in dependency order
+note: Target dependency graph (14 targets)
+[SPIndicator] Write Auxiliary File SPIndicator.modulemap
+[SPIndicator] Write Auxiliary File SPIndicator.DependencyStaticMetadataFileList
+[SPIndicator] Write Auxiliary File SPIndicator.DependencyMetadataFileList
+[SPIndicator] Write Auxiliary File SPIndicator.SwiftFileList
+[SPIndicator] Write Auxiliary File SPIndicator_const_extract_protocols.json
+[SPIndicator] Write Auxiliary File SPIndicator.SwiftConstValuesFileList
+[SPIndicator] Write Auxiliary File SPIndicator.LinkFileList
+[SPIndicator] Write Auxiliary File SPIndicator-OutputFileMap.json
+[GhosttyKit_GhosttyTerminal] Write Auxiliary File empty-GhosttyKit_GhosttyTerminal.plist
+[GhosttyKit_GhosttyTerminal] Write Auxiliary File GhosttyKit_GhosttyTerminal.DependencyStaticMetadataFileList
+[GhosttyKit_GhosttyTerminal] Write Auxiliary File GhosttyKit_GhosttyTerminal.DependencyMetadataFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets_const_extract_protocols.json
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.SwiftFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.SwiftConstValuesFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.LinkFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-OutputFileMap.json
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.hmap
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.DependencyStaticMetadataFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets.DependencyMetadataFileList
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-project-headers.hmap
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-own-target-headers.hmap
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-generated-files.hmap
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-all-target-headers.hmap
+[GhostRemoteWidgets] Write Auxiliary File GhostRemoteWidgets-all-non-framework-target-headers.hmap
+[Dog] Write Auxiliary File Dog_const_extract_protocols.json
+[Dog] Write Auxiliary File Dog.SwiftFileList
+[Dog] Write Auxiliary File Dog.SwiftConstValuesFileList
+[Dog] Write Auxiliary File Dog.LinkFileList
+[Dog] Write Auxiliary File Dog-OutputFileMap.json
+[Dog] Write Auxiliary File Dog.modulemap
+[Dog] Write Auxiliary File Dog.DependencyStaticMetadataFileList
+[Dog] Write Auxiliary File Dog.DependencyMetadataFileList
+[DisplayLink] Write Auxiliary File DisplayLink.SwiftFileList
+[DisplayLink] Write Auxiliary File DisplayLink_const_extract_protocols.json
+[DisplayLink] Write Auxiliary File DisplayLink.SwiftConstValuesFileList
+[DisplayLink] Write Auxiliary File DisplayLink.LinkFileList
+[DisplayLink] Write Auxiliary File DisplayLink-OutputFileMap.json
+[DisplayLink] Write Auxiliary File DisplayLink.modulemap
+[DisplayLink] Write Auxiliary File DisplayLink.DependencyStaticMetadataFileList
+[DisplayLink] Write Auxiliary File DisplayLink.DependencyMetadataFileList
+[SPIndicator] Copy SPIndicator.modulemap -> SPIndicator.modulemap
+[Dog] Copy Dog.modulemap -> Dog.modulemap
+[DisplayLink] Copy DisplayLink.modulemap -> DisplayLink.modulemap
+[GhosttyKit_GhosttyTerminal] Processing empty-GhosttyKit_GhosttyTerminal.plist
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying terminfo
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] Copying Ghostty
+[GhosttyKit_GhosttyTerminal] Copying Localizable.strings
+[GhosttyTheme] Write Auxiliary File GhosttyTheme_const_extract_protocols.json
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.SwiftFileList
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.SwiftConstValuesFileList
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.LinkFileList
+[GhosttyTheme] Write Auxiliary File GhosttyTheme-OutputFileMap.json
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.modulemap
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.DependencyStaticMetadataFileList
+[GhosttyTheme] Write Auxiliary File GhosttyTheme.DependencyMetadataFileList
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal_const_extract_protocols.json
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.SwiftFileList
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.SwiftConstValuesFileList
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.LinkFileList
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal-OutputFileMap.json
+[GhosttyTheme] Copy GhosttyTheme.modulemap -> GhosttyTheme.modulemap
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.modulemap
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.DependencyStaticMetadataFileList
+[GhosttyTerminal] Write Auxiliary File GhosttyTerminal.DependencyMetadataFileList
+[GhosttyTerminal] Write Auxiliary File resource_bundle_accessor.swift
+[GhosttyKit] Write Auxiliary File GhosttyKit_const_extract_protocols.json
+[GhosttyKit] Write Auxiliary File GhosttyKit.SwiftFileList
+[GhosttyKit] Write Auxiliary File GhosttyKit.SwiftConstValuesFileList
+[GhosttyKit] Write Auxiliary File GhosttyKit.LinkFileList
+[GhosttyKit] Write Auxiliary File GhosttyKit-OutputFileMap.json
+[GhosttyKit] Write Auxiliary File GhosttyKit.modulemap
+[GhosttyKit] Write Auxiliary File GhosttyKit.DependencyStaticMetadataFileList
+[GhosttyKit] Write Auxiliary File GhosttyKit.DependencyMetadataFileList
+[GhostRemoteWidgets] Generate Asset Symbols Assets.xcassets
+[GhostRemoteWidgets] Compile XCStrings Localizable.xcstrings
+[GhosttyTerminal] Copy GhosttyTerminal.modulemap -> GhosttyTerminal.modulemap
+[GhosttyKit] Copy GhosttyKit.modulemap -> GhosttyKit.modulemap
+[GhostRemote] Write Auxiliary File Script-AA0000000000000000000718.sh
+[GhostRemote] Write Auxiliary File Script-AA000000000000000000070F.sh
+[GhostRemote] Write Auxiliary File GhostRemote_const_extract_protocols.json
+[GhostRemote] Write Auxiliary File GhostRemote.SwiftFileList
+[GhostRemote] Write Auxiliary File GhostRemote.SwiftConstValuesFileList
+[GhostRemote] Write Auxiliary File GhostRemote.LinkFileList
+[GhostRemote] Write Auxiliary File GhostRemote-OutputFileMap.json
+[GhostRemote] Write Auxiliary File 7187679823f38a2a940e0043cdf9d637-common-args.resp
+[GhostRemote] Write Auxiliary File GhostRemote.hmap
+[GhostRemote] Write Auxiliary File GhostRemote.DependencyStaticMetadataFileList
+[GhostRemote] Write Auxiliary File GhostRemote.DependencyMetadataFileList
+[GhostRemote] Write Auxiliary File GhostRemote-project-headers.hmap
+[GhostRemote] Write Auxiliary File GhostRemote-own-target-headers.hmap
+[GhostRemote] Write Auxiliary File GhostRemote-generated-files.hmap
+[GhostRemote] Write Auxiliary File GhostRemote-all-target-headers.hmap
+[GhostRemote] Write Auxiliary File GhostRemote-all-non-framework-target-headers.hmap
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhostRemoteWidgets] Copying Localizable.strings
+[GhosttyKit_GhosttyTerminal] RegisterExecutionPolicyException GhosttyKit_GhosttyTerminal.bundle
+[GhosttyKit_GhosttyTerminal] Touching GhosttyKit_GhosttyTerminal.bundle
+[GhosttyKit] Compiling GhosttyKit.swift
+[GhosttyKit] Copy arm64-apple-ios.swiftmodule -> GhosttyKit.swiftmodule
+[GhosttyKit] Copy arm64-apple-ios.swiftdoc -> GhosttyKit.swiftdoc
+[GhosttyKit] Copy arm64-apple-ios.abi.json -> GhosttyKit.abi.json
+[GhosttyKit] Copy arm64-apple-ios.swiftsourceinfo -> GhosttyKit.swiftsourceinfo
+[Dog] Copy arm64-apple-ios.swiftmodule -> Dog.swiftmodule
+[Dog] Copy arm64-apple-ios.swiftdoc -> Dog.swiftdoc
+[Dog] Copy arm64-apple-ios.abi.json -> Dog.abi.json
+[Dog] Copy arm64-apple-ios.swiftsourceinfo -> Dog.swiftsourceinfo
+note: Emplaced /tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemoteWidgets.appex/Assets.car (in target 'GhostRemoteWidgets' from project 'iGhostVT')
+[GhostRemoteWidgets] Processing Info.plist
+[GhosttyKit] Linking GhosttyKit.o
+[Dog] Linking Dog.o
+[GhosttyKit] Extract App Intents Metadata
+[Dog] Extract App Intents Metadata
+[GhosttyKit] RegisterExecutionPolicyException GhosttyKit.o
+[Dog] RegisterExecutionPolicyException Dog.o
+[SPIndicator] Copy arm64-apple-ios.swiftmodule -> SPIndicator.swiftmodule
+[SPIndicator] Copy arm64-apple-ios.swiftdoc -> SPIndicator.swiftdoc
+[SPIndicator] Copy arm64-apple-ios.abi.json -> SPIndicator.abi.json
+[SPIndicator] Copy arm64-apple-ios.swiftsourceinfo -> SPIndicator.swiftsourceinfo
+[SPIndicator] Linking SPIndicator.o
+[SPIndicator] Extract App Intents Metadata
+[SPIndicator] RegisterExecutionPolicyException SPIndicator.o
+[DisplayLink] Copy arm64-apple-ios.swiftdoc -> DisplayLink.swiftdoc
+[DisplayLink] Copy arm64-apple-ios.swiftmodule -> DisplayLink.swiftmodule
+[DisplayLink] Copy arm64-apple-ios.abi.json -> DisplayLink.abi.json
+[DisplayLink] Copy arm64-apple-ios.swiftsourceinfo -> DisplayLink.swiftsourceinfo
+[DisplayLink] Linking DisplayLink.o
+[DisplayLink] Extract App Intents Metadata
+[DisplayLink] RegisterExecutionPolicyException DisplayLink.o
+[GhostRemoteWidgets] Copy arm64-apple-ios.swiftmodule -> GhostRemoteWidgets.swiftmodule
+[GhostRemoteWidgets] Copy arm64-apple-ios.swiftdoc -> GhostRemoteWidgets.swiftdoc
+[GhostRemoteWidgets] Copy arm64-apple-ios.abi.json -> GhostRemoteWidgets.abi.json
+[GhostRemoteWidgets] Copy arm64-apple-ios.swiftsourceinfo -> GhostRemoteWidgets.swiftsourceinfo
+[GhostRemoteWidgets] Linking GhostRemoteWidgets
+[GhostRemoteWidgets] Extract App Intents Metadata
+[GhostRemoteWidgets] Generating GhostRemoteWidgets.appex.dSYM
+[GhostRemoteWidgets] RegisterExecutionPolicyException GhostRemoteWidgets.appex
+[GhostRemoteWidgets] Touching GhostRemoteWidgets.appex
+[GhosttyTerminal] Copy arm64-apple-ios.abi.json -> GhosttyTerminal.abi.json
+[GhosttyTerminal] Copy arm64-apple-ios.swiftdoc -> GhosttyTerminal.swiftdoc
+[GhosttyTerminal] Copy arm64-apple-ios.swiftmodule -> GhosttyTerminal.swiftmodule
+[GhosttyTerminal] Copy arm64-apple-ios.swiftsourceinfo -> GhosttyTerminal.swiftsourceinfo
+[GhosttyTerminal] Linking GhosttyTerminal.o
+[GhosttyTerminal] Extract App Intents Metadata
+[GhosttyTerminal] RegisterExecutionPolicyException GhosttyTerminal.o
+[GhosttyTheme] Copy arm64-apple-ios.swiftdoc -> GhosttyTheme.swiftdoc
+[GhosttyTheme] Copy arm64-apple-ios.abi.json -> GhosttyTheme.abi.json
+[GhosttyTheme] Copy arm64-apple-ios.swiftmodule -> GhosttyTheme.swiftmodule
+[GhosttyTheme] Copy arm64-apple-ios.swiftsourceinfo -> GhosttyTheme.swiftsourceinfo
+[GhosttyTheme] Linking GhosttyTheme.o
+[GhostRemote] Generate Asset Symbols Assets.xcassets
+[GhostRemote] Compile XCStrings Localizable.xcstrings
+[GhostRemote] Compile XCStrings InfoPlist.xcstrings
+[GhostRemote] Compile XCStrings EditionText.xcstrings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhostRemote] Copying InfoPlist.strings
+[GhostRemote] Copying EditionText.strings
+[GhosttyTheme] Extract App Intents Metadata
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhostRemote] Copying Localizable.strings
+[GhosttyTheme] RegisterExecutionPolicyException GhosttyTheme.o
+[GhostRemote] Copying BundleVault.html
+[GhostRemote] Copy GhosttyKit_GhosttyTerminal.bundle -> GhosttyKit_GhosttyTerminal.bundle
+note: Emplaced /tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app/Assets.car (in target 'GhostRemote' from project 'iGhostVT')
+note: Emplaced /tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app/AppIcon76x76@2x~ipad.png (in target 'GhostRemote' from project 'iGhostVT')
+note: Emplaced /tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app/AppIcon60x60@2x.png (in target 'GhostRemote' from project 'iGhostVT')
+::warning file=/Users/runner/work/iGhostVT/iGhostVT/Shared/Remote/PairedHostFile.swift,line=191,col=25::'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.
+        let temporary = String(cString: template)
+                        ^
+::warning file=/Users/runner/work/iGhostVT/iGhostVT/iGhostVT/Backend/Transport/RemoteDaemonLink.swift,line=200,col=34::converting non-Sendable function value to '@Sendable @convention(block) () -> Void' may introduce data races
+            queue.async(execute: apply)
+                                 ^
+::warning file=/Users/runner/work/iGhostVT/iGhostVT/iGhostVT/Backend/Transport/XPCDaemonTransport.swift,line=1224,col=29::capture of 'held' with non-Sendable type '[() -> Void]' in a '@Sendable' closure
+                for work in held {
+                            ^
+::warning file=/Users/runner/work/iGhostVT/iGhostVT/iGhostVT/Interface/Window/BottomEdgeInset.swift,line=58,col=45::will never be executed
+            guard unused == 0 else { return BottomEdgeInset(unusedSafeArea: unused) }
+                                            ^
+[GhostRemote] Copy arm64-apple-ios.abi.json -> GhostRemote.abi.json
+[GhostRemote] Copy arm64-apple-ios.swiftmodule -> GhostRemote.swiftmodule
+[GhostRemote] Copy arm64-apple-ios.swiftdoc -> GhostRemote.swiftdoc
+[GhostRemote] Copy arm64-apple-ios.swiftsourceinfo -> GhostRemote.swiftsourceinfo
+[GhostRemote] Compiling P256Group.c
+[GhostRemote] Linking GhostRemote
+[GhostRemote] Running script Trim Resources
+[GhostRemote] Running script Collect Licenses
+[GhostRemote] Copy GhostRemoteWidgets.appex -> GhostRemoteWidgets.appex
+[GhostRemote] Processing Info.plist
+[GhostRemote] Extract App Intents Metadata
+[GhostRemote] Validate Embedded Binary GhostRemoteWidgets.appex
+[GhostRemote] Generating GhostRemote.app.dSYM
+[GhostRemote] RegisterExecutionPolicyException GhostRemote.app
+[GhostRemote] Validate GhostRemote.app
+[GhostRemote] Touching GhostRemote.app
+note: Run script build phase 'Trim Resources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'GhostRemote' from project 'iGhostVT')
+Build Succeeded
+"/Users/runner/work/iGhostVT/iGhostVT/Scripts/audit-ios-floor.sh" "15.0" "/private/tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app"
+note: /private/tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app/PlugIns/GhostRemoteWidgets.appex/GhostRemoteWidgets weak-imports symbols that are NULL below their own floor:
+                     (undefined) weak external _$s11ActivityKit0A10AttributesMp (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SETn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SHTn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SeTn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesPSETb (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesPSeTb (from ActivityKit)
+                     (undefined) weak external _$s12ContentState11ActivityKit0C10AttributesPTl (from ActivityKit)
+                     (undefined) weak external _$s12CoreGraphics7CGFloatVMn (from libswiftCoreGraphics)
+                     (undefined) weak external _$s5Cache7SwiftUI6LayoutPTl (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI11_LayoutRootVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI11_LayoutRootVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI11_LayoutRootVyACyxGxcfC (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI11_LayoutRootVyxGAA014_VariadicView_D0AAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI11_LayoutRootVyxGAA014_VariadicView_fD0AAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewV10dimensions2inAA14ViewDimensionsVAA08ProposedG4SizeV_tF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewV5place2at6anchor8proposalySo7CGPointV_AA9UnitPointVAA16ProposedViewSizeVtF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI13LayoutSubviewVSQAAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI14LayoutSubviewsVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI14LayoutSubviewsVSlAAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI14LayoutSubviewsVyAA0C7SubviewVSicig (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI16ProposedViewSizeV11unspecifiedACvgZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI16ProposedViewSizeV4zeroACvgZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI16ProposedViewSizeVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionV11numericText10countsDownACSb_tFZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Vvg (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0VvpMV (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Vvs (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI25LimitedAvailabilityWidgetVAA0E0AAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI25LimitedAvailabilityWidgetVN (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI25LimitedAvailabilityWidgetVyACxcAA0E0RzlufC (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4FontV6system4size6weight6designAC12CoreGraphics7CGFloatV_AC6WeightVSgAC6DesignOSgtFZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4TextV10fontDesignyAcA4FontV0E0OSgF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4ViewP9WidgetKitE22activityBackgroundTintyQrAA5ColorVSgF (from WidgetKit)
+                     (undefined) weak external _$s7SwiftUI4ViewP9WidgetKitE22activityBackgroundTintyQrAA5ColorVSgFQOMQ (from WidgetKit)
+                     (undefined) weak external _$s7SwiftUI4ViewP9WidgetKitE35activitySystemActionForegroundColoryQrAA0J0VSgF (from WidgetKit)
+                     (undefined) weak external _$s7SwiftUI4ViewP9WidgetKitE35activitySystemActionForegroundColoryQrAA0J0VSgFQOMQ (from WidgetKit)
+                     (undefined) weak external _$s7SwiftUI4ViewPAAE10fontDesignyQrAA4FontV0E0OSgF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4ViewPAAE10fontDesignyQrAA4FontV0E0OSgFQOMQ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutMp (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP05_makeC4View4root6inputs4bodyAA01_E7OutputsVAA11_GraphValueVyxG_AA01_E6InputsVAA01_e4ListI0VAA01_J0V_ANtXEtFZTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP11updateCache_8subviewsy0E0Qzz_AA0C8SubviewsVtFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0C8SubviewsV5CacheQzztFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP13placeSubviews2in8proposal8subviews5cacheySo6CGRectV_AA16ProposedViewSizeVAA0cE0V5CacheQzztFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP16layoutPropertiesAA0cE0VvgZTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP17explicitAlignment2of2in8proposal8subviews5cache12CoreGraphics7CGFloatVSgAA010HorizontalE0V_So6CGRectVAA16ProposedViewSizeVAA0C8SubviewsV5CacheQzztFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP17explicitAlignment2of2in8proposal8subviews5cache12CoreGraphics7CGFloatVSgAA08VerticalE0V_So6CGRectVAA16ProposedViewSizeVAA0C8SubviewsV5CacheQzztFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP7spacing8subviews5cacheAA11ViewSpacingVAA0C8SubviewsV_5CacheQzztFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutP9makeCache8subviews0E0QzAA0C8SubviewsV_tFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAA10AnimatableTb (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAE05_makeC4View4root6inputs4bodyAA01_E7OutputsVAA11_GraphValueVyxG_AA01_E6InputsVAA01_e4ListI0VAA01_J0V_ANtXEtFZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAE11updateCache_8subviewsy0E0Qzz_AA0C8SubviewsVtF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAE16layoutPropertiesAA0cE0VvgZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAE17explicitAlignment2of2in8proposal8subviews5cache12CoreGraphics7CGFloatVSgAA010HorizontalE0V_So6CGRectVAA16ProposedViewSizeVAA0C8SubviewsV5CacheQzztF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAE7spacing8subviews5cacheAA11ViewSpacingVAA0C8SubviewsV_5CacheQzztF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI6LayoutPAAyt5CacheRtzrlE04makeD08subviewsyAA0C8SubviewsV_tF (from SwiftUI)
+                     (undefined) weak external _$s9WidgetKit13DynamicIslandV8expanded14compactLeading0F8Trailing7minimalAcA0cD15ExpandedContentVyxGyc_q_ycq0_ycq1_yctc7SwiftUI4ViewRzAkLR_AkLR0_AkLR1_r2_lufC (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit19ActivityViewContextV5state12ContentStateQzvg (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit19ActivityViewContextVMn (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit21ActivityConfigurationV3for7content13dynamicIslandACyxGxm_qd__AA0C11ViewContextVyxGcAA07DynamicH0VAJctc7SwiftUI0I0Rd__lufC (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit21ActivityConfigurationVMn (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit21ActivityConfigurationVyxG7SwiftUI0aD0AAMc (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit27DynamicIslandExpandedRegionV19_viewRepresentationQrvg (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit27DynamicIslandExpandedRegionV19_viewRepresentationQrvpQOMQ (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit27DynamicIslandExpandedRegionVMn (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit27DynamicIslandExpandedRegionV_8priority7contentACyxGAA0cdeF8PositionV_SdxyXEtcfC (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit28DynamicIslandExpandedContentV7contentACyxGxyXE_tcfC (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit28DynamicIslandExpandedContentV7contentxvg (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit28DynamicIslandExpandedContentVMn (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit35DynamicIslandExpandedRegionPositionV6bottomACvgZ (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit35DynamicIslandExpandedRegionPositionV7leadingACvgZ (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit35DynamicIslandExpandedRegionPositionV8trailingACvgZ (from WidgetKit)
+                     (undefined) weak external _$s9WidgetKit35DynamicIslandExpandedRegionPositionVMa (from WidgetKit)
+                     (undefined) weak external __availability_version_check (from libSystem)
+                     (undefined) weak external _os_release (from libSystem)
+                     (undefined) weak external _os_unfair_lock_lock (from libSystem)
+                     (undefined) weak external _os_unfair_lock_unlock (from libSystem)
+                     (undefined) weak external _swift_coroFrameAlloc (from libswiftCore)
+                     (undefined) weak external _voucher_adopt (from libSystem)
+note: /private/tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app/GhostRemote weak-imports symbols that are NULL below their own floor:
+                     (undefined) weak external _$s11ActivityKit0A0C10activitiesSayACyxGGvgZ (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A0C3end_15dismissalPolicyyAA0A7ContentVy0F5StateQzGSg_AA0a11UIDismissalE0VtYaFTjTu (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A0C6updateyyAA0A7ContentVy0D5StateQzGYaFTjTu (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A0C7request10attributes7content8pushTypeACyxGx_AA0A7ContentVy0H5StateQzGAA04PushG0VSgtKFZ (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A0CMn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesMp (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SETn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SHTn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesP12ContentStateAC_SeTn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesPSETb (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A10AttributesPSeTb (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A17AuthorizationInfoC20areActivitiesEnabledSbvg (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A17AuthorizationInfoCACycfc (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A17AuthorizationInfoCMa (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A17UIDismissalPolicyV9immediateACvgZ (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A17UIDismissalPolicyVMa (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A7ContentV5state9staleDate14relevanceScoreACyxGx_10Foundation0F0VSgSdtcfC (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit0A7ContentVMn (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit8PushTypeVMa (from ActivityKit)
+                     (undefined) weak external _$s11ActivityKit8PushTypeVMn (from ActivityKit)
+                     (undefined) weak external _$s12ContentState11ActivityKit0C10AttributesPTl (from ActivityKit)
+                     (undefined) weak external _$s12CoreGraphics7CGFloatVMn (from libswiftCoreGraphics)
+                     (undefined) weak external _$s12CoreGraphics7CGFloatVN (from libswiftCoreGraphics)
+                     (undefined) weak external _$s12CoreGraphics7CGFloatVSQAAMc (from libswiftCoreGraphics)
+                     (undefined) weak external _$s12CoreGraphics7CGFloatVs7CVarArgAAMc (from libswiftCoreGraphics)
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC11focusBridgeAA05FocusF5StateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC11focusBridgeAA05FocusF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC11focusBridgeAA05FocusF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC12inputHandlerAA0b9TextInputF0CvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC12inputHandlerAA0b9TextInputF0Cvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC12systemScrollAA06SystemF5StateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC12systemScrollAA06SystemF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC12systemScrollAA06SystemF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC14momentumScrollAA08MomentumF5StateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC14momentumScrollAA08MomentumF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC14momentumScrollAA08MomentumF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC14touchSelectionAA05TouchF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC14touchSelectionAA05TouchF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC15keyboardDidHideyy10Foundation12NotificationVF
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC15keyboardDidShowyy10Foundation12NotificationVF
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16hardwareKeyboardAA08HardwareF5StateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16hardwareKeyboardAA08HardwareF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16hardwareKeyboardAA08HardwareF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16softwareKeyboardAA08SoftwareF5StateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16softwareKeyboardAA08SoftwareF5StateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC16softwareKeyboardAA08SoftwareF5StateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC17writeToPasteboardyySSF
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC22terminalInputAccessoryAA0bfgD0CvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC22terminalInputAccessoryAA0bfgD0Cvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC28refreshInputAccessoryContentyyF
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC29_selectionEditMenuInteraction33_C7A73338CC9B61B5556A960569A46DD7LLypSgvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC29_selectionEditMenuInteraction33_C7A73338CC9B61B5556A960569A46DD7LLypSgvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC29_selectionEditMenuInteraction33_C7A73338CC9B61B5556A960569A46DD7LLypSgvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC31selectionContextMenuInteractionSo09UIContextgH0CvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC31selectionContextMenuInteractionSo09UIContextgH0Cvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC7pointerAA23PointerInteractionStateVvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC7pointerAA23PointerInteractionStateVvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC7pointerAA23PointerInteractionStateVvs
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC9pinchZoomAA0b9PinchFontF0VvM
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC9pinchZoomAA0b9PinchFontF0Vvg
+    000000010026f918 (__TEXT,__text) weak external _$s15GhosttyTerminal14UITerminalViewC9pinchZoomAA0b9PinchFontF0Vvs
+                     (undefined) weak external _$s5UIKit14UICornerRadiusV5fixedyACSdFZ (from UIKit)
+                     (undefined) weak external _$s5UIKit14UICornerRadiusVMa (from UIKit)
+                     (undefined) weak external _$s5UIKit21UICornerConfigurationV7capsule13maximumRadiusACSdSg_tFZ (from UIKit)
+                     (undefined) weak external _$s5UIKit21UICornerConfigurationV7corners6radiusAcA0B6RadiusV_tFZ (from UIKit)
+                     (undefined) weak external _$s5UIKit21UICornerConfigurationVMa (from UIKit)
+                     (undefined) weak external _$s7SwiftUI14EnvironmentKeyP12_valuesEqualySb5ValueQz_AFtFZTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI14EnvironmentKeyPAASQ5ValueRpzrlE12_valuesEqualySbAE_AEtFZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionV7opacityACvgZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17ContentTransitionVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Vvg (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0VvpMV (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Vvs (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI19UIViewRepresentableP12sizeThatFits_6uiView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtFTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI19UIViewRepresentableP14_layoutOptionsyAA013_PlatformViewd6LayoutF0V0C4TypeQzFZTq (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI19UIViewRepresentablePAAE12sizeThatFits_6uiView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI19UIViewRepresentablePAAE14_layoutOptionsyAA013_PlatformViewd6LayoutF0V0C4TypeQzFZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI20GlassEffectContainerV7spacing7contentACyxG12CoreGraphics7CGFloatVSg_xyXEtcfC (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI20GlassEffectContainerVMa (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI20GlassEffectContainerVyxGAA4ViewAAMc (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI20_GeometryGroupEffectVAA12ViewModifierAAWP (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI20_GeometryGroupEffectVMn (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI5GlassV11interactiveyACSbF (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI5GlassV7regularACvgZ (from SwiftUI)
+                     (undefined) weak external _$s7SwiftUI5GlassVMa (from SwiftUI)
+                     (undefined) weak external _$s7Symbols19ReplaceSymbolEffectVAA0cD0AAMc (from Symbols)
+                     (undefined) weak external _$s7Symbols19ReplaceSymbolEffectVACycfC (from Symbols)
+                     (undefined) weak external _$s7Symbols19ReplaceSymbolEffectVMa (from Symbols)
+                     (undefined) weak external _$s7Symbols19SymbolEffectOptionsV7defaultACvgZ (from Symbols)
+                     (undefined) weak external _$s7Symbols19SymbolEffectOptionsVMa (from Symbols)
+                     (undefined) weak external _$sScg4next9isolationxSgScA_pSgYi_tYaKF (from libswift_Concurrency)
+                     (undefined) weak external _$sScg4next9isolationxSgScA_pSgYi_tYaKFTu (from libswift_Concurrency)
+                     (undefined) weak external _$sSo11UIImageViewC5UIKitE14setSymbolImage_17contentTransition7options10completionySo0A0C_x7Symbols0E13EffectOptionsVyAC08UISymbolL17CompletionContextVcSgtAJ07ContentheL0RzAJ0eL0RzlF (from UIKit)
+                     (undefined) weak external _$sSo23UIEditMenuConfigurationC5UIKitE10identifier11sourcePointABs11AnyHashableVSg_So7CGPointVtcfC (from libswiftUIKit)
+                     (undefined) weak external _$sSo23UIEditMenuConfigurationC5UIKitE10identifiers11AnyHashableVvg (from libswiftUIKit)
+                     (undefined) weak external _$sSo6UIMenuC5UIKitE5title8subtitle5image10identifier7options20preferredElementSize8childrenABSS_SSSgSo7UIImageCSgSo0A10IdentifieraSgSo0A7OptionsVSo0aiJ0VSaySo0aI0CGtcfC (from libswiftUIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionV14AdaptivityAxisO10horizontalyA2GmFWC (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionV14AdaptivityAxisO8verticalyA2GmFWC (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionV14AdaptivityAxisOMa (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionV14AdaptivityAxisOMn (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionV8safeArea16cornerAdaptationA2E14AdaptivityAxisOSg_tFZ (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE12LayoutRegionVMa (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE19cornerConfigurationAC08UICornerD0Vvs (from UIKit)
+                     (undefined) weak external _$sSo6UIViewC5UIKitE21directionalEdgeInsets3forSo013NSDirectionaldE0VAbCE12LayoutRegionV_tF (from UIKit)
+                     (undefined) weak external _$sSo8UIButtonC5UIKitE13ConfigurationV5glassAEyFZ (from UIKit)
+                     (undefined) weak external _$ss13withTaskGroup2of9returning9isolation4bodyq_xm_q_mScA_pSgYiq_ScGyxGzYaXEtYas8SendableRzr0_lF (from libswift_Concurrency)
+                     (undefined) weak external _$ss13withTaskGroup2of9returning9isolation4bodyq_xm_q_mScA_pSgYiq_ScGyxGzYaXEtYas8SendableRzr0_lFTu (from libswift_Concurrency)
+                     (undefined) weak external _$ss21withThrowingTaskGroup2of9returning9isolation4bodyq_xm_q_mScA_pSgYiq_Scgyxs5Error_pGzYaKXEtYaKs8SendableRzr0_lF (from libswift_Concurrency)
+                     (undefined) weak external _$ss21withThrowingTaskGroup2of9returning9isolation4bodyq_xm_q_mScA_pSgYiq_Scgyxs5Error_pGzYaKXEtYaKs8SendableRzr0_lFTu (from libswift_Concurrency)
+                     (undefined) weak external _$ss23withCheckedContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5NeverOGXEtYalF (from libswift_Concurrency)
+                     (undefined) weak external _$ss23withCheckedContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5NeverOGXEtYalFTu (from libswift_Concurrency)
+                     (undefined) weak external _$ss27withTaskCancellationHandler9operation8onCancel9isolationxxyYaKXE_yyYbXEScA_pSgYitYaKlF (from libswift_Concurrency)
+                     (undefined) weak external _$ss27withTaskCancellationHandler9operation8onCancel9isolationxxyYaKXE_yyYbXEScA_pSgYitYaKlFTu (from libswift_Concurrency)
+                     (undefined) weak external _$ss31withCheckedThrowingContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5Error_pGXEtYaKlF (from libswift_Concurrency)
+                     (undefined) weak external _$ss31withCheckedThrowingContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5Error_pGXEtYaKlFTu (from libswift_Concurrency)
+                     (undefined) weak external _OBJC_CLASS_$_UIEditMenuConfiguration (from UIKit)
+                     (undefined) weak external _OBJC_CLASS_$_UIEditMenuInteraction (from UIKit)
+                     (undefined) weak external _OBJC_CLASS_$_UIGlassContainerEffect (from UIKit)
+                     (undefined) weak external _OBJC_CLASS_$_UIGlassEffect (from UIKit)
+                     (undefined) weak external _OBJC_CLASS_$_UITextLoupeSession (from UIKit)
+                     (undefined) weak external _OBJC_CLASS_$_UITextSelectionDisplayInteraction (from UIKit)
+                     (undefined) weak external _UIMenuAutoFill (from UIKit)
+                     (undefined) weak external _UIMenuDocument (from UIKit)
+                     (undefined) weak external _objc_setHook_getClass (from libobjc)
+                     (undefined) weak external _os_unfair_lock_lock (from libSystem)
+                     (undefined) weak external _os_unfair_lock_unlock (from libSystem)
+                     (undefined) weak external _swift_coroFrameAlloc (from libswiftCore)
+                     (undefined) weak external _swift_stdlib_isStackAllocationSafe (from libswiftCore)
+                     (undefined) weak external _swift_task_deinitOnExecutor (from libswift_Concurrency)
+                     (undefined) weak external _swift_willThrowTypedImpl (from libswiftCore)
+                     (undefined) weak external _voucher_adopt (from libSystem)
+ok: every required library, runtime symbol, build version and framework fits iOS 15.0
+"/Users/runner/work/iGhostVT/iGhostVT/Scripts/check-ghost-remote.py" "/private/tmp/ighostvt-deriveddata/Build/Products/Release-iphoneos/GhostRemote.app"
+ok: GhostRemote.app carries only its own part (13 languages)
+/Users/runner/work/iGhostVT/iGhostVT/build/Packages/GhostRemote-1.7.7-480.ipa
