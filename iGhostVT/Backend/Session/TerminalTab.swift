@@ -51,7 +51,9 @@ final class TerminalTab: ObservableObject, Identifiable {
     #if os(iOS) && !targetEnvironment(macCatalyst)
         private var keyboardBarObservation: AnyCancellable?
     #endif
-    private var fontObservation: AnyCancellable?
+    #if os(iOS) && !targetEnvironment(macCatalyst) && !GHOST_REMOTE
+        private var fontObservation: AnyCancellable?
+    #endif
     private var viewObservations: Set<AnyCancellable> = []
 
     private var sessionLock: TabLock?
@@ -199,9 +201,11 @@ final class TerminalTab: ObservableObject, Identifiable {
         themeObservation = AppTheme.shared.didChange.sink { [state] in
             state.controller.setTheme(GhosttyAppConfiguration.theme(custom: customConfiguration))
         }
-        fontObservation = TerminalFonts.shared.didChange.sink { [state] in
-            state.controller.setTerminalConfiguration(GhosttyAppConfiguration.terminal(custom: customConfiguration))
-        }
+        #if os(iOS) && !targetEnvironment(macCatalyst) && !GHOST_REMOTE
+            fontObservation = TerminalFonts.shared.didChange.sink { [state] in
+                state.controller.setTerminalConfiguration(GhosttyAppConfiguration.terminal(custom: customConfiguration))
+            }
+        #endif
         AppLog.info(
             .tabs,
             "tab \(id) created, resume id \(resumeDaemonSessionID.map(String.init) ?? "none"); waiting for the surface's first viewport",
@@ -535,6 +539,10 @@ extension TerminalTab {
             guard let self else { return }
             attributes.noteDropped(paths: paths, isRemote: remoteHostID != nil)
         }
+        #if os(iOS) && !targetEnvironment(macCatalyst) && GHOST_REMOTE
+            view.onRemotePickImage = { [weak self] in self?.presentRemoteImagePicker() }
+            view.onRemotePickIPA = { [weak self] in self?.presentRemoteIPAPicker() }
+        #endif
         if let hostID = remoteHostID {
             view.uploadDroppedFiles = { [weak self] files in
                 guard let self else { return files.map { _ in nil } }

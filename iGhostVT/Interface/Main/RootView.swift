@@ -12,6 +12,9 @@ struct RootView: View {
     @ObservedObject private var theme = AppTheme.shared
     @ObservedObject private var agent = MacLaunchAgent.shared
     @StateObject private var keyboard = KeyboardState()
+    #if os(iOS) && !targetEnvironment(macCatalyst) && GHOST_REMOTE
+        @StateObject private var remoteTransfers = RemoteTransferCenter.shared
+    #endif
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
@@ -65,6 +68,13 @@ struct RootView: View {
             .padding(.top, isRegularWidth ? 0 : windowControls.top)
             .environment(\.windowControlsLeading, isRegularWidth ? windowControls.leading : 0)
             .catalystIgnoresTitleBar()
+
+            #if os(iOS) && !targetEnvironment(macCatalyst) && GHOST_REMOTE
+                RemoteTransferPanel(center: remoteTransfers)
+                    .padding(.top, isRegularWidth ? 8 : windowControls.top + 4)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .animation(.spring(response: 0.35, dampingFraction: 0.86), value: remoteTransfers.jobs.map(\.id))
+            #endif
         }
         .acceptsTabsFromOtherWindows(tabManager)
         .onAppear {

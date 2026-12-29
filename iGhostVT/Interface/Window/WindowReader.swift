@@ -87,7 +87,7 @@ final class WindowMetricProbeView: UIView {
     init(observesVerticalBarEdge: Bool) {
         super.init(frame: .zero)
         isUserInteractionEnabled = false
-        #if !targetEnvironment(macCatalyst)
+        #if !targetEnvironment(macCatalyst) && compiler(>=6.4)
             if observesVerticalBarEdge, #available(iOS 27.1, *) {
                 registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) {
                     (view: WindowMetricProbeView, _: UITraitCollection) in
