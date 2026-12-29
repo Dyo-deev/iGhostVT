@@ -2,11 +2,15 @@ name: Mac Probe
 on:
   workflow_dispatch:
 jobs:
-  macos26:
-    runs-on: macos-26
+  macos26intel:
+    runs-on: macos-26-intel
     steps:
       - run: sw_vers && xcodebuild -version && ls /Applications | grep -i xcode
-  macoslatest:
-    runs-on: macos-latest
+  macos15intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: sw_vers && xcodebuild -version
+  macos15:
+    runs-on: macos-15
     steps:
       - run: sw_vers && xcodebuild -version
