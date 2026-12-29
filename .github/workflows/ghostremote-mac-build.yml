@@ -1,0 +1,194 @@
+name: GhostRemote Mac Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag, or commit of this repository to build'
+        required: false
+        default: 'main'
+      label:
+        description: 'Short label for the build result'
+        required: false
+        default: ''
+      overlay_url:
+        description: 'Optional page or tar.gz URL with files to apply over the checkout before the build'
+        required: false
+        default: ''
+      save_ref:
+        description: 'Optional branch that receives the overlaid source before the build'
+        required: false
+        default: ''
+      runner:
+        description: 'Runner label (default macos-latest)'
+        required: false
+        default: 'macos-latest'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ghostremote-mac-build-${{ inputs.runner || 'macos-latest' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    timeout-minutes: 75
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+          fetch-depth: 1
+
+      - name: Apply change overlay
+        if: ${{ inputs.overlay_url != '' }}
+        shell: bash
+        env:
+          OVERLAY_URL: ${{ inputs.overlay_url }}
+          SAVE_REF: ${{ inputs.save_ref }}
+        run: |
+          set -euo pipefail
+          page="$(curl -fsSL "$OVERLAY_URL")"
+          url="$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -n1 || true)"
+          if [ -n "$url" ]; then
+            curl -fsSL "$url" -o /tmp/overlay.tar.gz
+          else
+            curl -fsSL "$OVERLAY_URL" -o /tmp/overlay.tar.gz
+          fi
+          tar tzf /tmp/overlay.tar.gz
+          tar xzf /tmp/overlay.tar.gz -C .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Overlay adds no changes"
+          else
+            git -c user.name='nova' -c user.email='nova@users.noreply.github.com' commit -q -m "Apply Ghost Remote overlay: Dupishk workbench, keyboard bar, uploads"
+          fi
+          if [ -n "$SAVE_REF" ]; then
+            git push -f origin "HEAD:refs/heads/$SAVE_REF"
+            echo "Saved source to $SAVE_REF at $(git rev-parse --short HEAD)"
+          fi
+
+      - name: Inline JSZip into the workbench page
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js -o /tmp/jszip.min.js
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("GhostRemote/BundleVault.html")
+          text = page.read_text(encoding="utf-8")
+          tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'
+          assert tag in text, "JSZip tag missing"
+          page.write_text(text.replace(tag, "<script>\n" + Path("/tmp/jszip.min.js").read_text(encoding="utf-8") + "\n</script>"), encoding="utf-8")
+          print("inlined JSZip:", page.stat().st_size, "bytes")
+          PY
+
+      - name: Select newest Xcode
+        run: |
+          latest="$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)"
+          sudo xcode-select -s "$latest/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install build tools
+        run: |
+          brew untap aws/tap 2>/dev/null || true
+          brew install xcbeautify
+
+      - name: Record source revision
+        id: src
+        shell: bash
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(make --no-print-directory print-version)" >> "$GITHUB_OUTPUT"
+          echo "build=$(make --no-print-directory print-build-number)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the Ghost Remote .ipa
+        id: build
+        shell: bash
+        run: |
+          set -o pipefail
+          make ipa IOS_SDK_MINIMUM=15.0 2>&1 | tee build.log
+
+      - name: Verify the .ipa
+        id: verify
+        if: steps.build.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version='${{ steps.src.outputs.version }}'
+          build='${{ steps.src.outputs.build }}'
+          ipa="build/Packages/GhostRemote-${version}-${build}.ipa"
+          root="$(mktemp -d)"
+          ditto -x -k "$ipa" "$root"
+          app="$root/Payload/GhostRemote.app"
+          test -x "$app/GhostRemote"
+          test -f "$app/Licenses.json"
+          test -f "$app/BundleVault.html"
+          grep -q 'dupishk' "$app/BundleVault.html"
+          grep -q 'JSZip v3.10.1' "$app/BundleVault.html"
+          strings -a "$app/GhostRemote" > binary-strings.txt
+          for needle in 'Img+' 'IPA+' 'BundleVault.html' 'Select All' 'Ctrl+L' 'Dupishk Workbench'; do
+            grep -qF -- "$needle" binary-strings.txt || { echo "missing string: $needle" >&2; exit 1; }
+          done
+          codesign --verify --deep --strict --verbose=2 "$app"
+          shasum -a 256 "$ipa" | tee ipa-sha256.txt
+          echo "ipa_path=$ipa" >> "$GITHUB_OUTPUT"
+          echo "app_bytes=$(stat -f%z "$app/GhostRemote")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish results to ghostremote-artifacts
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          SOURCE_REF: ${{ inputs.ref || 'main' }}
+          SOURCE_SHA: ${{ steps.src.outputs.sha }}
+          APP_VERSION: ${{ steps.src.outputs.version }}
+          APP_BUILD: ${{ steps.src.outputs.build }}
+          IPA_PATH: ${{ steps.verify.outputs.ipa_path }}
+          APP_BYTES: ${{ steps.verify.outputs.app_bytes }}
+        run: |
+          set -uo pipefail
+          work="$(mktemp -d)"
+          mkdir -p "$work/out"
+          status="failed"
+          if [ "$BUILD_OUTCOME" = success ] && [ "$VERIFY_OUTCOME" = success ]; then status="success"; fi
+          ipa_name=""
+          ipa_bytes=0
+          ipa_sha=""
+          if [ -n "${IPA_PATH:-}" ] && [ -f "$IPA_PATH" ]; then
+            ipa_name="GhostRemote-run-${RUN_ID}.ipa"
+            cp "$IPA_PATH" "$work/out/$ipa_name"
+            ipa_bytes="$(stat -f%z "$IPA_PATH")"
+            ipa_sha="$(shasum -a 256 "$IPA_PATH" | awk '{print $1}')"
+          fi
+          if [ -f binary-strings.txt ]; then mv binary-strings.txt "$work/out/binary-strings.txt"; fi
+          if [ -f build.log ]; then tail -c 400000 build.log > "$work/out/build.log"; fi
+          printf '{"status":"%s","run_id":"%s","ref":"%s","sha":"%s","version":"%s","build":"%s","ipa":"%s","ipa_bytes":%s,"ipa_sha256":"%s","build_outcome":"%s","verify_outcome":"%s","app_bytes":%s,"created_at":"%s"}\n' \
+            "$status" "$RUN_ID" "$SOURCE_REF" "$SOURCE_SHA" "$APP_VERSION" "$APP_BUILD" "$ipa_name" "$ipa_bytes" "$ipa_sha" "$BUILD_OUTCOME" "$VERIFY_OUTCOME" "${APP_BYTES:-0}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > "$work/out/result.json"
+          cat "$work/out/result.json"
+          cd "$work"
+          git init -q
+          git checkout -q --orphan ghostremote-artifacts
+          git config user.email 'actions@users.noreply.github.com'
+          git config user.name 'GhostRemote Builder'
+          git add out
+          git commit -q -m "GhostRemote build ${RUN_ID}: ${status}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ghostremote-artifacts
+
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ghostremote-mac-ipa-${{ github.run_id }}
+          path: |
+            build/Packages/*.ipa
+            build.log
+          if-no-files-found: ignore
+          retention-days: 14
