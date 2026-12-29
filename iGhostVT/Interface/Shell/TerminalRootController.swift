@@ -66,7 +66,7 @@ final class TerminalRootController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    #if !targetEnvironment(macCatalyst)
+    #if !targetEnvironment(macCatalyst) && compiler(>=6.4)
         /// Down a side, the status bar would take its column from every row of the terminal.
         @available(iOS 27.1, *)
         override var preferredVerticalBarBehavior: UIVerticalBarBehavior {

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BundleVault">
+<title>BundleVault · Dupishk v20.4</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#f3f4f8;--card:#ffffff;--ink:#0f172a;--mut:#64748b;--bd:#e2e8f0;--blue:#0a84ff;--gold:#fbbf24;--dark:#0b0f19}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:env(safe-area-inset-top,14px) 12px 40px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 14px}
+.hdr-l{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#10b981,#0a84ff)}
+.pill{background:var(--dark);color:var(--gold);border:1px solid rgba(251,191,36,.45);padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.btn{border:none;border-radius:11px;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-gray{background:#f1f5f9;color:var(--ink);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{background:#f1f5f9;border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155}
+.dock{background:var(--dark);color:#e5e7eb;border-radius:18px;padding:13px;margin-bottom:12px;border:1px solid rgba(251,191,36,.38)}
+.dock.hid{display:none}
+.dock-hd{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:800;font-size:12.5px;margin-bottom:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+.dbtn{background:#161e2e;color:#f8fafc;border:1px solid #2d3a54;border-radius:10px;padding:9px;font-size:12px;font-weight:700;cursor:pointer}
+.dbtn.gold{background:#d97706;border-color:#f59e0b}
+.dbtn.red{background:#3f151b;border-color:#7f1d1d;color:#fca5a5}
+.term{background:#14171f;color:#e2e8f0;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.term-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#94a3b8}
+.dots{display:flex;gap:6px}.dot{width:11px;height:11px;border-radius:50%}
+textarea{width:100%;min-height:132px;background:#0b0d13;color:#e2e8f0;border:1px solid #262b38;border-radius:12px;padding:11px;font-family:ui-monospace,Menlo,monospace;font-size:12px;resize:vertical;outline:none}
+.tbtn{background:#232834;color:#f1f5f9;border:1px solid #343b4d;border-radius:11px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tbtn.run{background:var(--blue);border-color:var(--blue);color:#fff}
+pre{margin:8px 0 0;background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:11px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.dout{background:#050811;color:#93c5fd;border:1px solid #1e293b;margin:0;max-height:140px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-l"><span class="logo"></span><span>BundleVault</span></div>
+  <span class="pill" id="brain-pill">⚡ v20.4 BRAIN</span>
+</div>
+
+<div class="dock" id="brain-dock">
+  <div class="dock-hd"><span>⚡ DUPISHK v20.4 BRAIN PANEL</span><span style="color:#34d399;font-size:11px">READY</span></div>
+  <div class="grid2">
+    <button class="dbtn gold" id="b-gh">📡 دۆخی GitHub</button>
+    <button class="dbtn" id="b-tk">🔑 دانانی Token</button>
+    <button class="dbtn" id="b-va">💾 پشکنینی Vault</button>
+    <button class="dbtn red" id="b-cl">🧹 پاککردنەوەی چەقین</button>
+    <button class="dbtn" id="b-kk">🔑 Scan Keys</button>
+  </div>
+  <div id="tk-row" style="display:none;flex-direction:column;gap:6px;margin-bottom:8px">
+    <div style="display:flex;gap:6px">
+      <input id="tk-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_… / github_pat_… / gho_…" style="flex:1;min-width:0;background:#0b0d13;color:#e2e8f0;border:1px solid #262b38;border-radius:10px;padding:8px;font-size:12px">
+      <button class="dbtn gold" id="b-tk-save">Save key</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <input id="repo-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo (builder)" style="flex:1;min-width:0;background:#0b0d13;color:#e2e8f0;border:1px solid #262b38;border-radius:10px;padding:8px;font-size:12px">
+      <button class="dbtn" id="b-repo-save">Save repo</button>
+    </div>
+  </div>
+  <pre class="dout" id="b-keyinfo" style="margin:0 0 8px">Key vault: checking…</pre>
+  <pre class="dout" id="b-out">ئامادەیە — فایلی .ipa بار بکە بۆ پشکنینی پێکهاتە و Mach-O و Info.plist.</pre>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <label class="btn btn-blue">📂 Load IPA<input type="file" id="ipa-in" accept=".ipa,.zip" style="display:none"></label>
+    <button class="btn btn-gray" id="save-ipa" style="display:none">💾 Build & Save IPA</button>
+  </div>
+  <div id="pkg-meta" style="margin-top:11px;font-size:13px;color:var(--mut)">No package loaded — load an IPA to inspect archive contents.</div>
+</div>
+
+<div class="term">
+  <div class="term-hd">
+    <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+    <span>gemini ▸ rpc console</span>
+    <span style="color:#10b981">● READY</span>
+  </div>
+  <textarea id="rpc-in" placeholder="Paste a // @gemini-tool inspection script — then ▶ Run."></textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="tbtn" id="p-run">📋 Paste & Run</button>
+    <button class="tbtn run" id="btn-run">▶ Run</button>
+    <button class="tbtn" id="btn-clr">🧹 Clear</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <strong>Result</strong>
+    <button class="btn btn-gray" id="cp-res" style="padding:6px 11px;font-size:12px">📋 Copy Result</button>
+  </div>
+  <pre id="res-out">Ready.</pre>
+</div>
+
+<script>
+window.BV_NATIVE = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bvNative);
+window.bvPost = function(m){ try { if (window.BV_NATIVE) window.webkit.messageHandlers.bvNative.postMessage(m); } catch(e){} };
+try {
+  var bvRawSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v) {
+    bvRawSet.call(this, k, v);
+    if (String(k) === 'bv_github_token') { window.bvPost({action:'token', value:String(v)}); }
+  };
+} catch(e) {}
+function bvScanTokens(){
+  var found = [];
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i), v = String(localStorage.getItem(k) || '');
+      var m = v.match(/(ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|gho_[A-Za-z0-9_]+)/);
+      if (m) found.push({ key: k, token: m[1] });
+    }
+  } catch(e) {}
+  var cfg = window.BVConfig && window.BVConfig.token;
+  if (!found.length && cfg) found.push({ key: 'bv_github_token', token: cfg });
+  return found;
+}
+function bvMask(t){ return t.length > 8 ? t.slice(0, 4) + '…' + t.slice(-4) : '••••'; }
+window.bvGetTk = function(){ var f = bvScanTokens(); return f.length ? f[0].token : ''; };
+window.BVConfig = { token: window.bvGetTk(), repo: localStorage.getItem('bv_github_repo') || '', workflow: 'ghostremote-ipa.yml' };
+var currentZip = null, currentAppDir = '', currentName = 'Archive.ipa';
+
+window.BVWorkbench = {
+  appDir: function(){ return currentAppDir; },
+  listFiles: function(){ return currentZip ? Object.keys(currentZip.files) : []; },
+  getBytes: async function(path){
+    if(!currentZip) throw new Error('No IPA loaded');
+    var clean = String(path||'').replace(/^\/+/, '');
+    var f = currentZip.file(clean);
+    if(!f) throw new Error('File not found: ' + clean);
+    return await f.async('uint8array');
+  },
+  writeBytes: async function(path, u8){
+    if(!currentZip) throw new Error('No IPA loaded');
+    var clean = String(path||'').replace(/^\/+/, '');
+    currentZip.file(clean, u8);
+    return true;
+  }
+};
+
+window.dupishk = {
+  inspect: function(){
+    return { appDir: currentAppDir, fileCount: currentZip ? Object.keys(currentZip.files).length : 0 };
+  },
+  buildAndStage: async function(opts){
+    if(!currentZip) throw new Error('No IPA loaded');
+    var outName = (opts && opts.name) || ('Rebuilt-' + currentName);
+    var blob = await currentZip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 5 } });
+    if (window.BV_NATIVE && blob.size <= 64 * 1048576) {
+      var b64 = await new Promise(function(resolve, reject){
+        var r = new FileReader();
+        r.onload = function(){ var s = String(r.result || ''); resolve(s.slice(s.indexOf(',') + 1)); };
+        r.onerror = function(){ reject(r.error || new Error('read failed')); };
+        r.readAsDataURL(blob);
+      });
+      window.bvPost({action:'save', name: outName, base64: b64});
+      return { staged: outName, bytes: blob.size, sentTo: 'native' };
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = outName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+    return { staged: outName, bytes: blob.size, sentTo: 'download' };
+  },
+  scanKeys: function(){
+    return bvScanTokens().map(function(f){ return { key: f.key, masked: bvMask(f.token), chars: f.token.length }; });
+  },
+  overlay: function(){
+    return { version: '20.4.0', controls: ['github', 'token', 'vault', 'keys', 'keyScan', 'consoleReset'] };
+  }
+};
+window.bvNativeKeyInfo = function(info){
+  var el = document.getElementById('b-keyinfo');
+  if (el) el.textContent = info.hasToken ? ('Native key vault: ' + info.masked) : 'Native key vault: empty';
+};
+
+document.getElementById('brain-pill').onclick = function(){
+  document.getElementById('brain-dock').classList.toggle('hid');
+};
+
+document.getElementById('ipa-in').onchange = async function(ev){
+  var f = ev.target.files[0];
+  if(!f) return;
+  var meta = document.getElementById('pkg-meta');
+  meta.textContent = '⏳ Loading ' + f.name + ' (' + (f.size/1048576).toFixed(2) + ' MB)...';
+  try {
+    currentName = f.name;
+    currentZip = await JSZip.loadAsync(f);
+    var keys = Object.keys(currentZip.files);
+    var appMatch = keys.find(function(k){ return /^Payload\/[^/]+\.app\/$/.test(k) || /^Payload\/[^/]+\.app\//.test(k); });
+    currentAppDir = appMatch ? appMatch.split('/').slice(0,2).join('/') : '';
+    meta.innerHTML = '<div class="row"><span class="tag">📦 ' + f.name + '</span><span class="tag">Size ' + (f.size/1048576).toFixed(2) + ' MB</span><span class="tag">Files ' + keys.length + '</span><span class="tag">' + (currentAppDir||'No Payload/*.app') + '</span></div>';
+    document.getElementById('save-ipa').style.display = 'inline-flex';
+  } catch(e) {
+    meta.textContent = '❌ Failed to parse archive: ' + e.message;
+  }
+};
+
+document.getElementById('save-ipa').onclick = async function(){
+  try {
+    var r = await window.dupishk.buildAndStage({ name: 'Stage-' + currentName });
+    document.getElementById('res-out').textContent = JSON.stringify(r, null, 2);
+  } catch(e) {
+    document.getElementById('res-out').textContent = 'Error: ' + e.message;
+  }
+};
+
+async function runConsole(){
+  var code = document.getElementById('rpc-in').value;
+  var out = document.getElementById('res-out');
+  out.textContent = '⏳ Running...';
+  try {
+    var fn = new Function('return (async function(){ ' + code + ' })();');
+    var res = await fn();
+    out.textContent = typeof res === 'string' ? res : JSON.stringify(res, null, 2);
+  } catch(e) {
+    out.textContent = JSON.stringify({ ok: false, error: String(e.message || e) }, null, 2);
+  }
+}
+
+document.getElementById('btn-run').onclick = runConsole;
+document.getElementById('p-run').onclick = async function(){
+  try {
+    var t = await navigator.clipboard.readText();
+    if(t) document.getElementById('rpc-in').value = t;
+  } catch(e){}
+  runConsole();
+};
+document.getElementById('btn-clr').onclick = function(){ document.getElementById('rpc-in').value = ''; };
+document.getElementById('cp-res').onclick = function(){ navigator.clipboard.writeText(document.getElementById('res-out').textContent || ''); };
+
+document.getElementById('b-tk').onclick = function(){
+  var row = document.getElementById('tk-row');
+  var show = !row.style.display || row.style.display === 'none';
+  row.style.display = show ? 'flex' : 'none';
+  if (show) { document.getElementById('repo-in').value = BVConfig.repo || ''; document.getElementById('tk-in').focus(); }
+};
+document.getElementById('b-repo-save').onclick = function(){
+  var out = document.getElementById('b-out');
+  var v = (document.getElementById('repo-in').value || '').trim();
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(v)) { out.textContent = '❌ Builder repo must look like owner/repo.'; return; }
+  BVConfig.repo = v;
+  localStorage.setItem('bv_github_repo', v);
+  out.textContent = '✅ Builder repo saved: ' + v;
+};
+document.getElementById('b-tk-save').onclick = function(){
+  var out = document.getElementById('b-out');
+  var v = (document.getElementById('tk-in').value || '').trim();
+  if (!/^(ghp_|github_pat_|gho_)/.test(v)) { out.textContent = '❌ Key must start with ghp_, github_pat_ or gho_.'; return; }
+  BVConfig.token = v;
+  localStorage.setItem('bv_github_token', v);
+  window.bvPost({action:'token', value:v});
+  window.bvPost({action:'keyInfo'});
+  document.getElementById('tk-in').value = '';
+  document.getElementById('tk-row').style.display = 'none';
+  out.textContent = '✅ Key saved to web storage and the native vault: ' + bvMask(v) + ' [' + v.length + ' chars]';
+};
+function bvVaultReport(){
+  var ls = [];
+  for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); ls.push(k + ' (' + (localStorage.getItem(k)||'').length + ' chars)'); }
+  var finds = bvScanTokens().map(function(f){ return '🔑 ' + f.key + ' → ' + bvMask(f.token) + ' [' + f.token.length + ' chars]'; });
+  return '📦 Vault (' + ls.length + '):\n' + (ls.join('\n') || 'Empty') + '\n\n' + (finds.length ? finds.join('\n') : 'No GitHub key in storage.');
+}
+document.getElementById('b-va').onclick = function(){
+  document.getElementById('b-out').textContent = bvVaultReport();
+};
+document.getElementById('b-kk').onclick = function(){
+  var keys = window.dupishk.scanKeys();
+  var lines = keys.map(function(k){ return '🔑 ' + k.key + ' → ' + k.masked + ' [' + k.chars + ' chars]'; });
+  document.getElementById('b-out').textContent = lines.length ? ('Keys found:\n' + lines.join('\n')) : 'No GitHub key found in storage. Add one in Token Manager.';
+};
+document.getElementById('b-cl').onclick = function(){
+  document.getElementById('res-out').textContent = '🧹 Cleared.';
+  document.getElementById('b-out').textContent = '🧹 Console reset.';
+};
+document.getElementById('b-gh').onclick = async function(){
+  var bo = document.getElementById('b-out');
+  bo.textContent = '⏳ Checking GitHub Actions...';
+  try {
+    if (!BVConfig.repo) {
+      var rrow = document.getElementById('tk-row');
+      if (rrow) rrow.style.display = 'flex';
+      document.getElementById('repo-in').value = '';
+      bo.textContent = '❌ Set the builder repo (owner/repo) in Token Manager first.';
+      return;
+    }
+    var tk = bvGetTk();
+    BVConfig.token = tk;
+    var h = tk ? {'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'} : {'Accept':'application/vnd.github+json'};
+    var r = await (await fetch('https://api.github.com/repos/'+BVConfig.repo+'/actions/runs?per_page=6&t='+Date.now(), {headers:h})).json();
+    if (r.message) { bo.textContent = '❌ ' + r.message + ' — add a GitHub key in Token Manager if this repo is private.'; return; }
+    var lines = (r.workflow_runs||[]).map(function(x){ return '#'+x.run_number+' ['+x.status+(x.conclusion?'/'+x.conclusion:'')+'] '+x.name; });
+    bo.textContent = (lines.length ? ('📡 ' + BVConfig.repo + ':\n' + lines.join('\n')) : 'No workflow runs in ' + BVConfig.repo);
+  } catch(e) {
+    bo.textContent = '❌ ' + e.message;
+  }
+};
+(function(){
+  var t = bvGetTk();
+  var ki = document.getElementById('b-keyinfo');
+  if (ki) ki.textContent = t ? ('Web key: ' + bvMask(t) + ' [' + t.length + ' chars]') : 'No GitHub key yet — tap Token Manager.';
+  window.bvPost({action:'keyInfo'});
+  try { if (window.BV && BV.log) BV.log('Dupishk v20.4 BRAIN workbench ready'); } catch(e) {}
+})();
+</script>
+</body>
+</html>

@@ -16,7 +16,9 @@ final class DaemonFileUpload: @unchecked Sendable {
     private let name: String
     private let size: UInt64
     private let progress: @Sendable (UInt64) -> Void
-    private let id = UInt64.random(in: 1 ... .max)
+    private let id: UInt64
+    private let resumeFromHost: Bool
+    private let pauseGate: UploadPauseGate?
     private let queue = DispatchQueue(label: "\(AppEdition.identifierPrefix).upload", qos: .userInitiated)
 
     private static let maximumWindow = 8
@@ -33,12 +35,18 @@ final class DaemonFileUpload: @unchecked Sendable {
         file: URL,
         name: String,
         size: UInt64,
+        id: UInt64? = nil,
+        resumeFromHost: Bool = false,
+        pauseGate: UploadPauseGate? = nil,
         progress: @escaping @Sendable (UInt64) -> Void,
     ) {
         self.endpoint = endpoint
         self.file = file
         self.name = name
         self.size = size
+        self.id = id ?? UInt64.random(in: 1 ... .max)
+        self.resumeFromHost = resumeFromHost
+        self.pauseGate = pauseGate
         self.progress = progress
     }
 
@@ -103,11 +111,12 @@ final class DaemonFileUpload: @unchecked Sendable {
 
     private func transfer(_ handle: FileHandle) async throws {
         var held: UInt64 = 0
-        var mustAsk = false
+        var mustAsk = resumeFromHost
         var lastProgress = Date()
         var attempt = 0
         while held < size {
             try Task.checkCancellation()
+            try await waitWhilePaused()
             guard let link = await liveLink() else {
                 try await backOff(&attempt, since: lastProgress)
                 mustAsk = true
@@ -243,6 +252,9 @@ final class DaemonFileUpload: @unchecked Sendable {
                             window += 1
                             acceptedSinceGrowth = 0
                         }
+                        if inFlight == 0 {
+                            try await waitWhilePaused()
+                        }
                         while inFlight < window, next < size {
                             try sendNext()
                         }
@@ -270,6 +282,16 @@ final class DaemonFileUpload: @unchecked Sendable {
         }
         try Task.checkCancellation()
         return (held, end)
+    }
+
+    // MARK: - Pause
+
+    /// Stops between parts while paused; a pause during a burst lets the parts in flight land first.
+    private func waitWhilePaused() async throws {
+        while pauseGate?.isPaused == true {
+            try Task.checkCancellation()
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
     }
 
     // MARK: - The link
@@ -391,6 +413,24 @@ final class DaemonFileUpload: @unchecked Sendable {
         var info = stat()
         guard fstat(handle.fileDescriptor, &info) == 0 else { return nil }
         return FileIdentity(size: UInt64(info.st_size), modified: info.st_mtimespec)
+    }
+}
+
+/// Shared pause switch for one upload. The uploader stops sending between parts while paused.
+final class UploadPauseGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var paused = false
+
+    var isPaused: Bool {
+        lock.withLock { paused }
+    }
+
+    func pause() {
+        lock.withLock { paused = true }
+    }
+
+    func resume() {
+        lock.withLock { paused = false }
     }
 }
 

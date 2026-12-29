@@ -46,13 +46,15 @@ struct BottomEdgeInsetReader: View {
         private static func measure(_ view: UIView) -> BottomEdgeInset {
             guard let window = view.window else { return BottomEdgeInset() }
             var unused: CGFloat = 0
-            if #available(iOS 27.1, *) {
-                unused = BottomEdgeInset.unusedSafeArea(
-                    bottomInset: view.safeAreaInsets.bottom,
-                    windowSize: window.bounds.size,
-                    hasVerticalBar: view.traitCollection.verticalBarEdge != .unspecified,
-                )
-            }
+            #if compiler(>=6.4)
+                if #available(iOS 27.1, *) {
+                    unused = BottomEdgeInset.unusedSafeArea(
+                        bottomInset: view.safeAreaInsets.bottom,
+                        windowSize: window.bounds.size,
+                        hasVerticalBar: view.traitCollection.verticalBarEdge != .unspecified,
+                    )
+                }
+            #endif
             guard unused == 0 else { return BottomEdgeInset(unusedSafeArea: unused) }
             return BottomEdgeInset(contentGap: BottomEdgeInset.contentGap(
                 statusBarCrossesTop: statusBarCrossesTop(of: window, topInset: view.safeAreaInsets.top),

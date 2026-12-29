@@ -39,6 +39,11 @@
 
         var uploadDroppedFiles: (@MainActor ([URL]) async -> [String?])?
         var onDroppedPaths: (@MainActor ([String]) -> Void)?
+        #if GHOST_REMOTE && !targetEnvironment(macCatalyst)
+            var onRemotePickImage: (@MainActor () -> Void)?
+            var onRemotePickIPA: (@MainActor () -> Void)?
+            private var remoteKeyBar: RemoteKeyBar?
+        #endif
         var awaitConnection: (@MainActor () async -> Bool)?
         var terminalColumns: (@MainActor () -> Int?)?
         var onFind: (@MainActor (String?) -> Void)?
@@ -89,12 +94,33 @@
             isSoftwareKeyboardLocked ? suppressedInputView : super.inputView
         }
 
-        override var inputAccessoryView: UIView? {
-            if isSoftwareKeyboardLocked || barHiddenForHardwareKeyboard {
-                return nil
+        #if GHOST_REMOTE && !targetEnvironment(macCatalyst)
+            /// Ghost Remote's own bar replaces the library one; it carries every key Ghost Remote needs.
+            override var inputAccessoryView: UIView? {
+                if isSoftwareKeyboardLocked || barHiddenForHardwareKeyboard {
+                    return nil
+                }
+                if let remoteKeyBar {
+                    return remoteKeyBar
+                }
+                let bar = RemoteKeyBar()
+                bar.onSelectAll = { [weak self] in self?.selectAll(nil) }
+                bar.onCopy = { [weak self] in _ = self?.copySelectedTextToPasteboard() }
+                bar.onPaste = { [weak self] in self?.paste(nil) }
+                bar.onKey = { [weak self] press in _ = self?.sendKey(press) }
+                bar.onImage = { [weak self] in self?.onRemotePickImage?() }
+                bar.onIPA = { [weak self] in self?.onRemotePickIPA?() }
+                remoteKeyBar = bar
+                return bar
             }
-            return super.inputAccessoryView
-        }
+        #else
+            override var inputAccessoryView: UIView? {
+                if isSoftwareKeyboardLocked || barHiddenForHardwareKeyboard {
+                    return nil
+                }
+                return super.inputAccessoryView
+            }
+        #endif
 
         /// Tracks whether onscreen keys are actually visible (a folded iPad folio still reports `GCKeyboard.coalesced != nil`).
         /// A terminal in front keeps this up to date; with none there it stays at what the last one saw.

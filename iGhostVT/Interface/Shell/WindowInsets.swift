@@ -53,10 +53,13 @@ extension UIView {
     var topBarInsets: TopBarInsets? {
         #if targetEnvironment(macCatalyst)
             return nil
-        #else
+        #elseif compiler(>=6.4)
             guard #available(iOS 27.1, *), traitCollection.userInterfaceIdiom == .phone else { return nil }
             let insets = edgeInsets(for: .bar(onEdge: UIRectEdge.top, extent: PaneLayout.topStripHeight))
             return TopBarInsets(top: insets.top, left: insets.left, right: insets.right)
+        #else
+            // Swift 6.3 (Xcode 26.x) has no iOS 27.1 SDK: no top bar region to read.
+            return nil
         #endif
     }
 }

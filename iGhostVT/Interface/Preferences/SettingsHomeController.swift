@@ -13,7 +13,7 @@ final class SettingsHomeController: SettingsPageController {
         UserDefaults.standard.set(size, forKey: TerminalFontSize.key)
     }
 
-    #if !targetEnvironment(macCatalyst)
+    #if !targetEnvironment(macCatalyst) && !GHOST_REMOTE
         private lazy var font = link("Font") { FontListController() }
     #endif
 
@@ -39,13 +39,23 @@ final class SettingsHomeController: SettingsPageController {
     private lazy var licenses = link("Licenses") { LicensesController() }
     private lazy var configuration = link("Ghostty Configuration") { GhosttyConfigurationController() }
     private lazy var advanced = link("Advanced") { AdvancedSettingsController() }
+    #if GHOST_REMOTE
+        private lazy var workbench: SettingsCell = {
+            let cell = SettingsCell(verbatim: "Dupishk Workbench") { [weak self] in
+                self?.openWorkbench()
+            }
+            cell.detailLabel.text = String(localized: "Inspect IPAs, run tools, queue builds, manage the GitHub key")
+            cell.accessoryType = .disclosureIndicator
+            return cell
+        }()
+    #endif
 
     init() {
         super.init(title: String(localized: "Settings"))
     }
 
     override func viewDidLoad() {
-        #if !targetEnvironment(macCatalyst)
+        #if !targetEnvironment(macCatalyst) && !GHOST_REMOTE
             TerminalFonts.shared.rescan()
             follow(TerminalFonts.shared)
         #endif
@@ -71,7 +81,7 @@ final class SettingsHomeController: SettingsPageController {
         recentDirectories.isOn = recents.isEnabled
         backgroundActivities.isOn = SessionKeepAlive.isEnabled
         backgroundActivities.isEnabled = !isHeld
-        return [
+        var sections: [Section] = [
             Section(
                 id: "display",
                 header: String(localized: "Display"),
@@ -90,13 +100,30 @@ final class SettingsHomeController: SettingsPageController {
                     : [recentDirectories, backgroundActivities, remoteAccess]
             ),
             Section(id: "keyboard", header: String(localized: "Keyboard"), cells: [accessoryKeys, shortcuts]),
-            Section(
-                id: "about",
-                header: String(localized: "About"),
-                cells: [version, licenses, configuration, advanced]
-            ),
         ]
+        #if GHOST_REMOTE
+            sections.append(Section(
+                id: "workbench",
+                header: String(localized: "Workbench"),
+                footer: String(localized: "Load an IPA, inspect and edit its files, rebuild and save it, check build runs, and manage your GitHub key."),
+                cells: [workbench]
+            ))
+        #endif
+        sections.append(Section(
+            id: "about",
+            header: String(localized: "About"),
+            cells: [version, licenses, configuration, advanced]
+        ))
+        return sections
     }
+
+    #if GHOST_REMOTE
+        private func openWorkbench() {
+            let navigation = UINavigationController(rootViewController: BundleVaultWorkbenchController())
+            navigation.modalPresentationStyle = .fullScreen
+            present(navigation, animated: true)
+        }
+    #endif
 
     private func themeLink(_ slot: ThemeSlot) -> SettingsCell {
         let cell = link(verbatim: slot.title) { ThemeListController(slot: slot) }
@@ -107,7 +134,7 @@ final class SettingsHomeController: SettingsPageController {
 
     /// The row is there while there is a font to choose.
     private func fontCells() -> [SettingsCell] {
-        #if !targetEnvironment(macCatalyst)
+        #if !targetEnvironment(macCatalyst) && !GHOST_REMOTE
             let fonts = TerminalFonts.shared
             guard !fonts.fonts.isEmpty else { return [] }
             font.value = fonts.family ?? String(localized: "Default")
