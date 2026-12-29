@@ -96,8 +96,9 @@
 
         #if GHOST_REMOTE && !targetEnvironment(macCatalyst)
             /// Ghost Remote's own bar replaces the library one; it carries every key Ghost Remote needs.
+            /// It stays above the keyboard whenever the software keyboard can show: no setting hides it.
             override var inputAccessoryView: UIView? {
-                if isSoftwareKeyboardLocked || barHiddenForHardwareKeyboard {
+                if isSoftwareKeyboardLocked {
                     return nil
                 }
                 if let remoteKeyBar {
@@ -225,14 +226,19 @@
         }
 
         private func updateHardwareKeyboardBar(reason: String) {
-            let hides = KeyboardBarStore.hidesWithHardwareKeyboard
-                && GCKeyboard.coalesced != nil
-                && !Self.softwareKeysOnScreen
-            guard hides != barHiddenForHardwareKeyboard else { return }
-            barHiddenForHardwareKeyboard = hides
-            guard isFirstResponder else { return }
-            AppLog.info(.keyboard, "accessory bar \(hides ? "hidden" : "shown") (\(reason))")
-            reloadInputViews()
+            #if GHOST_REMOTE
+                // Ghost Remote's key bar always shows above the software keyboard.
+                _ = reason
+            #else
+                let hides = KeyboardBarStore.hidesWithHardwareKeyboard
+                    && GCKeyboard.coalesced != nil
+                    && !Self.softwareKeysOnScreen
+                guard hides != barHiddenForHardwareKeyboard else { return }
+                barHiddenForHardwareKeyboard = hides
+                guard isFirstResponder else { return }
+                AppLog.info(.keyboard, "accessory bar \(hides ? "hidden" : "shown") (\(reason))")
+                reloadInputViews()
+            #endif
         }
 
         var onLockedTouch: (() -> Void)?
