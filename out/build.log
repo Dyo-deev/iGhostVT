@@ -1,0 +1,81 @@
+== BOTBTweak V3 dylib build ==
+started_at=2026-12-30T11:52:59Z
+host: Darwin x86_64
+clang: Apple clang version 21.0.0 (clang-2100.1.1.101) Target: x86_64-apple-darwin25.6.0 
+sdk: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+sdk_version: 26.5
+min_ios: 13.0
+sources:
+src-objc/BotbBridge.m
+src-objc/BotbPoseProvider.m
+src-objc/BotbTweakDylib.m
+src-objc/BotbViewController.m
+src-objc/CSVLogger.m
+src-objc/ImageAcquisition.m
+src-objc/PredictionMarkerView.m
+src-objc/ResultHudView.m
+src-objc/vision/botb_vision.c
+== Embed BotbBridge.js ==
+embedded BotbBridge.js: 4282 chars -> BotbBridgeJS.h (4699 bytes)
+== Compile ==
+cc src-objc/BotbBridge.m
+cc src-objc/BotbPoseProvider.m
+cc src-objc/BotbTweakDylib.m
+cc src-objc/BotbViewController.m
+cc src-objc/CSVLogger.m
+cc src-objc/ImageAcquisition.m
+cc src-objc/PredictionMarkerView.m
+cc src-objc/ResultHudView.m
+cc src-objc/vision/botb_vision.c
+== Link ==
+== Strip any linker ad-hoc signature (artifact must be unsigned) ==
+== Output ==
+-rwxr-xr-x  1 runner  staff  172784 Dec 30 11:53 build/BotbTweak.dylib
+build/BotbTweak.dylib: Mach-O 64-bit dynamically linked shared library arm64
+Non-fat file: build/BotbTweak.dylib is architecture: arm64
+45b7ffc965274eda1ba4a2c23450043b6955eecff5ab50604d711bab81d8caa2  BotbTweak.dylib
+== Verify ==
+-- Mach-O header --
+build/BotbTweak.dylib:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+MH_MAGIC_64    ARM64        ALL  0x00       DYLIB    24       3752   NOUNDEFS DYLDLINK TWOLEVEL NO_REEXPORTED_DYLIBS
+-- LC_BUILD_VERSION --
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform 2
+    minos 13.0
+      sdk 26.5
+   ntools 1
+     tool 3
+  version 1267.0
+Load command 10
+-- install name --
+build/BotbTweak.dylib:
+@executable_path/BotbTweak.dylib
+-- linked libraries --
+build/BotbTweak.dylib:
+	@executable_path/BotbTweak.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5026.5.4)
+	/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9126.5.5)
+	/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 1965.5.1)
+	/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1195.14.4)
+	/System/Library/Frameworks/CoreImage.framework/CoreImage (compatibility version 1.0.0, current version 7.0.0)
+	/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 624.2.5, weak)
+	/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 9.5.4, weak)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5026.5.4)
+-- constructor section (__mod_init_func) --
+ reserved2 0
+Section
+  sectname __mod_init_func
+   segname __DATA_CONST
+      addr 0x00000000000180d8
+      size 0x0000000000000008
+    offset 98520
+     align 2^3 (8)
+    reloff 0
+-- checks --
+VERIFY-OK
+DONE: build/BotbTweak.dylib (172784 bytes)
