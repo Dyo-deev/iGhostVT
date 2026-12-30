@@ -71,8 +71,11 @@ jobs:
         run: |
           set -o pipefail
           chmod +x build-dylib.sh
+          set +e
           ./build-dylib.sh --verify 2>&1 | tee build.log
-          cp build.log ../build-dylib.log
+          rc=${PIPESTATUS[0]}
+          cp build.log ../build-dylib.log || true
+          exit $rc
 
       - name: Publish results to poolenhancer-artifacts
         if: always()
@@ -92,6 +95,7 @@ jobs:
             cp PoolEnhancer/build/PoolEnhancer.dylib "$work/out/PoolEnhancer.dylib"
             shasum -a 256 "$work/out/PoolEnhancer.dylib" | awk '{print $1"  PoolEnhancer.dylib"}' > "$work/out/PoolEnhancer.dylib.sha256"
           fi
+          if [ ! -f build-dylib.log ] && [ -f PoolEnhancer/build.log ]; then cp PoolEnhancer/build.log build-dylib.log; fi
           if [ -f build-dylib.log ]; then cp build-dylib.log "$work/out/build.log"; fi
           dylib_name=""
           dylib_bytes=0
