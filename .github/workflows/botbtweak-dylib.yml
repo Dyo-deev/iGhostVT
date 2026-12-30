@@ -1,0 +1,127 @@
+name: Build BotbTweak.dylib (BOTBTweak-V3)
+
+on:
+  workflow_dispatch:
+    inputs:
+      overlay_url:
+        description: 'URL (page or tar.gz) with the BOTBTweak-V3 sources to apply before the build'
+        required: false
+        default: ''
+      save_ref:
+        description: 'Optional branch that receives the overlaid source (record)'
+        required: false
+        default: ''
+      runner:
+        description: 'Runner label'
+        required: false
+        default: 'macos-26-intel'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Apply source overlay
+        if: ${{ inputs.overlay_url != '' }}
+        shell: bash
+        env:
+          OVERLAY_URL: ${{ inputs.overlay_url }}
+          SAVE_REF: ${{ inputs.save_ref }}
+        run: |
+          set -euo pipefail
+          page="$(curl -fsSL "$OVERLAY_URL")"
+          url="$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -n1 || true)"
+          if [ -n "$url" ]; then
+            curl -fsSL "$url" -o /tmp/overlay.tar.gz
+          else
+            curl -fsSL "$OVERLAY_URL" -o /tmp/overlay.tar.gz
+          fi
+          tar tzf /tmp/overlay.tar.gz
+          tar xzf /tmp/overlay.tar.gz -C .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Overlay adds no changes"
+          else
+            git -c user.name='botb-builder' -c user.email='botb-builder@users.noreply.github.com' commit -q -m "Apply BOTBTweak-V3 dylib sources"
+          fi
+          if [ -n "$SAVE_REF" ]; then
+            git push -f origin "HEAD:refs/heads/$SAVE_REF"
+            echo "Saved source to $SAVE_REF at $(git rev-parse --short HEAD)"
+          fi
+
+      - name: Select newest Xcode
+        run: |
+          latest="$(ls -d /Applications/Xcode*.app | sort -V | tail -n1)"
+          sudo xcode-select -s "$latest/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Build BotbTweak.dylib
+        id: build
+        shell: bash
+        working-directory: BOTBTweak-V3
+        run: |
+          set -o pipefail
+          chmod +x build-dylib.sh
+          ./build-dylib.sh --verify 2>&1 | tee build.log
+          cp build.log ../build-dylib.log
+
+      - name: Publish results to botbtweak-artifacts
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          work="$(mktemp -d)"
+          mkdir -p "$work/out"
+          status="failed"
+          if [ "$BUILD_OUTCOME" = success ]; then status="success"; fi
+          if [ -f BOTBTweak-V3/build/BotbTweak.dylib ]; then
+            cp BOTBTweak-V3/build/BotbTweak.dylib "$work/out/BotbTweak.dylib"
+            shasum -a 256 "$work/out/BotbTweak.dylib" | awk '{print $1"  BotbTweak.dylib"}' > "$work/out/BotbTweak.dylib.sha256"
+          fi
+          if [ -f build-dylib.log ]; then cp build-dylib.log "$work/out/build.log"; fi
+          dylib_name=""
+          dylib_bytes=0
+          dylib_sha=""
+          if [ -f "$work/out/BotbTweak.dylib" ]; then
+            dylib_name="BotbTweak.dylib"
+            dylib_bytes="$(stat -f%z "$work/out/BotbTweak.dylib")"
+            dylib_sha="$(shasum -a 256 "$work/out/BotbTweak.dylib" | awk '{print $1}')"
+          fi
+          printf '{"status":"%s","run_id":"%s","sha":"%s","dylib":"%s","dylib_bytes":%s,"dylib_sha256":"%s","build_outcome":"%s","created_at":"%s"}\n' \
+            "$status" "$RUN_ID" "$SOURCE_SHA" "$dylib_name" "$dylib_bytes" "$dylib_sha" "$BUILD_OUTCOME" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > "$work/out/result.json"
+          cat "$work/out/result.json"
+          cd "$work"
+          git init -q
+          git checkout -q --orphan botbtweak-artifacts
+          git config user.email 'actions@users.noreply.github.com'
+          git config user.name 'BotbTweak Builder'
+          git add out
+          git commit -q -m "BotbTweak build ${RUN_ID}: ${status}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" botbtweak-artifacts
+
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: BotbTweak-dylib-${{ github.run_id }}
+          path: |
+            BOTBTweak-V3/build/BotbTweak.dylib
+            BOTBTweak-V3/build/BotbTweak.dylib.sha256
+            build-dylib.log
+          if-no-files-found: ignore
+          retention-days: 14
