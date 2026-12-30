@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "tolerance_norm": 0.07,
+  "reference_size": [
+   1200,
+   800
+  ],
+  "core": "src-objc/vision/botb_vision.c (identical device code path)"
+ },
+ "ball_present": {
+  "n": 60,
+  "usable": 60,
+  "failed": 0,
+  "mean_err_norm": 0.00325938970101647,
+  "median_err_norm": 0.0016178186618767158,
+  "p90_err_norm": 0.002677920656262925,
+  "mean_err_px": 3.911267641219764,
+  "median_err_px": 1.941382394252059,
+  "hit_rate@tol": 0.9833333333333333,
+  "tol_norm": 0.07,
+  "pred_in_uncertainty_rate": 1.0,
+  "confidence_calibration": [
+   {
+    "claimed": 0.6,
+    "n": 1,
+    "hit_rate": 1.0
+   },
+   {
+    "claimed": 0.7,
+    "n": 8,
+    "hit_rate": 0.875
+   },
+   {
+    "claimed": 0.8,
+    "n": 49,
+    "hit_rate": 1.0
+   },
+   {
+    "claimed": 0.9,
+    "n": 2,
+    "hit_rate": 1.0
+   }
+  ]
+ },
+ "ball_absent": {
+  "n": 120,
+  "usable": 120,
+  "failed": 0,
+  "mean_err_norm": 0.033870319129573945,
+  "median_err_norm": 0.014502173909773312,
+  "p90_err_norm": 0.04980085902728819,
+  "mean_err_px": 40.64438295548873,
+  "median_err_px": 17.402608691727977,
+  "hit_rate@tol": 0.9,
+  "tol_norm": 0.07,
+  "pred_in_uncertainty_rate": 0.9583333333333334,
+  "confidence_calibration": [
+   {
+    "claimed": 0.6,
+    "n": 19,
+    "hit_rate": 1.0
+   },
+   {
+    "claimed": 0.7,
+    "n": 101,
+    "hit_rate": 0.8811881188118812
+   }
+  ]
+ },
+ "gaze_convergent": {
+  "n": 60,
+  "usable": 60,
+  "failed": 0,
+  "mean_err_norm": 0.0512926642446666,
+  "median_err_norm": 0.021791155981865856,
+  "p90_err_norm": 0.10697886053837538,
+  "mean_err_px": 61.551197093599924,
+  "median_err_px": 26.149387178239028,
+  "hit_rate@tol": 0.8,
+  "tol_norm": 0.07,
+  "pred_in_uncertainty_rate": 0.9166666666666666,
+  "confidence_calibration": [
+   {
+    "claimed": 0.7,
+    "n": 60,
+    "hit_rate": 0.8
+   }
+  ]
+ },
+ "kick_zone": {
+  "n": 60,
+  "usable": 60,
+  "failed": 0,
+  "mean_err_norm": 0.01644797401448128,
+  "median_err_norm": 0.01003699250604407,
+  "p90_err_norm": 0.04486094658953544,
+  "mean_err_px": 19.737568817377536,
+  "median_err_px": 12.044391007252884,
+  "hit_rate@tol": 1.0,
+  "tol_norm": 0.07,
+  "pred_in_uncertainty_rate": 1.0,
+  "confidence_calibration": [
+   {
+    "claimed": 0.6,
+    "n": 19,
+    "hit_rate": 1.0
+   },
+   {
+    "claimed": 0.7,
+    "n": 41,
+    "hit_rate": 1.0
+   }
+  ]
+ },
+ "false_positives_on_absent": {
+  "count": 0,
+  "rate": 0.0,
+  "names": []
+ }
+}

@@ -1,0 +1,44 @@
+name: Build BOTBTweak-V3.ipa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile + pack IPA (arm64 iOS)
+        run: |
+          chmod +x build.sh
+          ./build.sh --verify
+
+      - name: Smoke-test bundle structure
+        run: |
+          test -d Payload/BOTBTweak.app
+          test -x Payload/BOTBTweak.app/BOTBTweak
+          test -f Payload/BOTBTweak.app/Info.plist
+          plutil -lint Payload/BOTBTweak.app/Info.plist
+          file Payload/BOTBTweak.app/BOTBTweak | grep -i "arm64"
+          echo "Bundle OK"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOTBTweak-V3-ipa
+          path: BOTBTweak.ipa
+
+      - name: Upload source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOTBTweak-V3-source
+          path: |
+            src-objc
+            build.sh
+            build-linux.sh
+            Info.plist
+            PkgInfo
